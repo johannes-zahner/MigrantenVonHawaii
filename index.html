@@ -75,7 +75,7 @@ svg{display:block;flex:none}
 .ck{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1.500px solid var(--line);cursor:pointer}.ck input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--navy)}
 .xr:not([open]){display:none}.xl{grid-column:1/-1;border:0;background:none;padding:2px 4px;min-height:32px;text-align:left;font-size:15px;line-height:1.3;color:var(--ink)}.xl span{color:var(--mut);font-weight:600}.xl em{font-style:normal;font-weight:800;font-size:14px;color:var(--navy2);text-decoration:underline;text-underline-offset:3px;margin-left:4px}
 @media(max-height:480px){.xl{grid-column:1}.gos:has(.xl) #bGo{grid-column:2}}
-#game.wide .tok{transform:scale(1.22);transform-box:fill-box;transform-origin:center}
+#game.wide .tok.b{transform:scale(1.48)!important}#game.wide .tok{transform:scale(1.22);transform-box:fill-box;transform-origin:center}
 .gos2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.gos{display:grid;grid-template-columns:1fr 1fr;gap:9px;position:sticky;bottom:calc(-1*clamp(12px,2.6vw,34px));margin:6px calc(-1*clamp(18px,2.4vw,30px)) calc(-1*clamp(18px,2.4vw,30px));padding:12px clamp(18px,2.4vw,30px) clamp(16px,2.2vw,26px);background:var(--vel);border-radius:0 0 22px 22px;box-shadow:0 -8px 12px -10px rgba(15,44,99,.25)}
 .gos .btn{min-height:50px;font-size:15.500px;padding-inline:10px}.gos .btn.big,.gos .hint,.gos .one{grid-column:1/-1}.btn.big{min-height:54px;font-size:18px}.wide small{display:block;font-weight:600;font-size:14px;opacity:.9}
 .card input[type=text]:not(.seat input),textarea{width:100%;min-height:50px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:6px 14px;font-size:17px;font-weight:700}
@@ -195,6 +195,7 @@ textarea{min-height:120px;font-size:15px;margin-top:8px}#olMsg{font-weight:800}#
 .sp .hit{fill:transparent;stroke:transparent}
 .sps{animation:pul 1.500s ease-in-out infinite}
 @keyframes pul{50%{opacity:.72}}
+@media(max-width:760px),(max-height:500px){.sp .r{fill:#ffe14d}.sp .e2{stroke:#ffe14d}}   /* white would look like white's own roads there */
 @media(hover:hover){.sp:hover .r{fill:#ffd23f}.sp:hover .e2{stroke:#ffd23f}.sp:hover .hx{fill-opacity:.4}}
 .sp:focus-visible .r,.sp:focus-visible .e,.sp:focus-visible .hx{stroke:var(--gold);stroke-width:9}
 .pc.off{opacity:.55;filter:grayscale(1)}.pbh{display:block;font-size:13px;margin-top:3px}
@@ -1969,6 +1970,7 @@ const Art = (() => {
   const BOOT = '<path d="M14 5H30V26Q42 28 43 37V41H12V28z" fill="#7a5234" stroke="#2b1d12" stroke-width="2.400" stroke-linejoin="round"/><path d="M12 41H43V45H12z" fill="#2b1d12"/><path d="M18 14H26M18 20H26" stroke="#f4e3b8" stroke-width="2.200"/>';
 
   /* ---------- the landscapes ---------- */
+  let BOLD = false; const bold = v => v === undefined ? BOLD : (BOLD = v);
   const TOK = { x: 0, y: 30 };
   const clear = (x, y, r = 34) => Math.hypot(x - TOK.x, (y - 8 - TOK.y)) > r;         // keeps things from hiding behind the number
   const LAND = {
@@ -2052,10 +2054,12 @@ const Art = (() => {
   LAND.council = () => ground('#b9d67a', '#dcebaa', '#9cc65c') + '<ellipse cx="4" cy="46" rx="64" ry="13" fill="#4c7426" opacity=".5"/>' + `<g stroke="${INK}" stroke-width="2.400" stroke-linejoin="round"><path d="M-54 44H54V36H-54zM-48 36H48V-6H-48z" fill="#f6eed9"/><path d="M-60-6 0-44 60-6z" fill="#2a3f7e"/><path d="M-38 36V0M-20 36V0M20 36V0M38 36V0" stroke-width="6" stroke="#cdbb95"/><path d="M-9 36V12Q0 0 9 12V36z" fill="#4a2c14"/></g><circle cx="0" cy="-20" r="7" fill="#e0a91f" stroke="${INK}" stroke-width="2"/>`;
   LAND.lair = () => ground('#8d8a86', '#a9a6a0', '#74716d') + `<path d="M-72 46-50-18-22 6 0-46 30 0 52-22 74 46Q0 70-72 46z" fill="#5d5a5e" stroke="${INK}" stroke-width="2.400" stroke-linejoin="round"/><path d="M0-46 30 0 20 54Q50 56 74 46L52-22 30 0z" fill="#46434a"/><path d="M-26 54V26Q-10 4 8 26V54z" fill="#1d1a1e"/><path d="M36-8V-58L62-50 36-40" fill="#1c1c24" stroke="${INK}" stroke-width="2.400"/><circle cx="45" cy="-51" r="4" fill="#fff"/>`;
   LAND.spice = () => ground('#8fbf5a', '#c3dd88', '#6fa545') + palm(-52, 14, 1) + palm(54, 4, 1.1) + `<g stroke="${INK}" stroke-width="2.200" stroke-linejoin="round"><path d="M-24 8V-14H12V8z" fill="#f0d9a8"/><path d="M-34-12-6-38 22-12z" fill="#b98a3a"/><path d="M-54 58Q-38 26-22 58z" fill="#d9562b"/><path d="M-20 66Q-2 30 16 66z" fill="#e8b32a"/><path d="M20 58Q36 28 52 58z" fill="#8a4a9c"/></g>`;
-  const token = (n) => { const hot = n === 6 || n === 8, p = Core.pips(n), c = hot ? '#c22a1b' : INK; return `<g class="tok"><circle cx="1.500" cy="3" r="26" fill="#1d1208" opacity=".35"/><circle r="25" fill="url(#gTok)" stroke="#7b5428" stroke-width="2.200"/><circle r="21.500" fill="none" stroke="#c9a468" stroke-width="1"/><text y="${7}" text-anchor="middle" font-size="${hot ? 31 : 28}" font-weight="900" fill="${c}" class="num">${n}</text>${Array.from({ length: p }, (_, i) => `<circle cx="${f1((i - (p - 1) / 2) * 6)}" cy="14.500" r="2" fill="${c}"/>`).join('')}</g>`; };
+  const tokB = n => { const hot = n === 6 || n === 8, p = Core.pips(n), c = hot ? '#c22a1b' : '#1d1208'; return `<g class="tok b" transform="scale(1.36)"><circle r="25" fill="${hot ? '#fffdf6' : '#fff6e2'}" stroke="#1d1208" stroke-width="2.600"/><text y="7" text-anchor="middle" font-size="${n > 9 ? 33 : 37}" font-weight="900" fill="${c}" class="num"${n > 9 ? ' letter-spacing="-1.500"' : ''}>${n}</text>${Array.from({ length: p }, (_, i) => `<circle cx="${f1((i - (p - 1) / 2) * 6.6)}" cy="15.500" r="2.600" fill="${c}"/>`).join('')}</g>`; };   // on phones: larger, no fine lines
+  const token = (n) => { if (BOLD) return tokB(n); const hot = n === 6 || n === 8, p = Core.pips(n), c = hot ? '#c22a1b' : INK; return `<g class="tok"><circle cx="1.500" cy="3" r="26" fill="#1d1208" opacity=".35"/><circle r="25" fill="url(#gTok)" stroke="#7b5428" stroke-width="2.200"/><circle r="21.500" fill="none" stroke="#c9a468" stroke-width="1"/><text y="${7}" text-anchor="middle" font-size="${hot ? 31 : 28}" font-weight="900" fill="${c}" class="num">${n}</text>${Array.from({ length: p }, (_, i) => `<circle cx="${f1((i - (p - 1) / 2) * 6)}" cy="14.500" r="2" fill="${c}"/>`).join('')}</g>`; };
   const DERRICK = `<g transform="translate(-2 -34)"><ellipse cx="4" cy="36" rx="42" ry="10" fill="#1d1a16" opacity=".55"/><g stroke="${INK}" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M-22 34-6-34H6L22 34" stroke-width="5"/><path d="M-22 34 14 4M22 34-14 4M-14 4 10-16M14 4-10-16M-14 4H14M-10-16H10"/></g><path d="M-12-34H12V-42H-12z" fill="#b8392a" stroke="${INK}" stroke-width="2.400"/><path d="M0-42Q-9-54 0-62 9-54 0-42z" fill="#1c1c24" stroke="${INK}" stroke-width="2"/></g>`;
   const DROWNED = `<path d="${hexPath(96)}" fill="#4a6a7c" opacity=".78"/><g fill="none" stroke="#cfe6ee" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M-54-30Q-40-42-26-30T2-30 30-30 56-30M-60 4Q-46-8-32 4T-4 4 24 4 54 4M-50 38Q-36 26-22 38T6 38 34 38"/></g>`;
-  const tile = (h, i, seed) => `<g class="hex" data-h="${i}" transform="translate(${f1(G.hexes[i].x)} ${f1(G.hexes[i].y)})"><g clip-path="url(#hx)">${LAND[h.t](rng(seed * 131 + i * 977 + 7))}${h.oil ? DERRICK : ''}${h.dead ? DROWNED : ''}</g><path d="${hexPath(95)}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><path d="${hexPath(97)}" fill="none" stroke="#6b4a24" stroke-opacity=".55" stroke-width="2.200"/>${h.n ? `<g transform="translate(${TOK.x} ${TOK.y})">${token(h.n)}</g>` : ''}</g>`;
+  const tile = (h, i, seed) => `<g class="hex" data-h="${i}" transform="translate(${f1(G.hexes[i].x)} ${f1(G.hexes[i].y)})"><g clip-path="url(#hx)">${LAND[h.t](rng(seed * 131 + i * 977 + 7))}${h.oil ? DERRICK : ''}${h.dead ? DROWNED : ''}</g><path d="${hexPath(95)}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><path d="${hexPath(97)}" fill="none" stroke="#6b4a24" stroke-opacity=".55" stroke-width="2.200"/></g>`;
+  const number = (h, i) => h.n ? `<g transform="translate(${f1(G.hexes[i].x + TOK.x)} ${f1(G.hexes[i].y + (BOLD ? 14 : TOK.y))})">${token(h.n)}</g>` : '';
 
   /* ---------- resources ---------- */
   const RC = { wood: ['#2f6b3f', '#e2efd6'], clay: ['#b9512a', '#fbe3d3'], wool: ['#6d9c34', '#eff6d9'], grain: ['#c48a14', '#fdf0c8'], iron: ['#56667a', '#e3eaf0'] };
@@ -2089,22 +2093,31 @@ const Art = (() => {
   const shield = (col, s = 32) => { const c = COLS[col]; return `<svg class="sh" viewBox="0 0 32 39" width="${s}" height="${f1(s * 39 / 32)}" aria-hidden="true"><clipPath id="s${col}"><path d="${SH}"/></clipPath><path d="${SH}" fill="${c.c}"/><g clip-path="url(#s${col})">${CH[col](col === 2 ? '#c9a13a' : '#f7e6b8')}<path d="M16 0H32V40H16z" fill="#000" opacity=".14"/></g><path d="${SH}" fill="none" stroke="${INK}" stroke-width="2"/></svg>`; };
 
   /* ---------- pieces ---------- */
+  // On phones the pieces are plain wooden blocks: all in the player's colour, larger, with a thick dark line and a light rim (Art.bold).
+  const block = (rim, parts, top = '') => `<ellipse cx="4" cy="19" rx="36" ry="8" fill="#1d1208" opacity=".3"/><path d="${rim}" fill="#fff" stroke="#fff" stroke-width="15" stroke-linejoin="round"/><g stroke="#1d1208" stroke-width="5" stroke-linejoin="round">${parts}</g>${top}`;
+  const VILB = c => block('M-27-4-11-27H13L28-4V19H-27z', `<path d="M-11-27H13L28-4H5z" fill="${c.l}"/><path d="M5-4H28V19H5z" fill="${c.d}"/><path d="M-27-4-11-27 5-4V19H-27z" fill="${c.c}"/>`, '<path d="M-17 17V4H-5V17z" fill="#1d1208"/>');
+  const TOWNB = c => block('M-39-20H-17V-24L0-44 17-24V-20H39V19H-39z', `<path d="M-14-22H14V6H-14z" fill="${c.c}"/><path d="M-19-22 0-44 19-22z" fill="${c.l}"/><path d="M-20-4H20V19H-20z" fill="${c.c}"/><path d="M-39-20H-32V-14H-25V-20H-17V19H-39z" fill="${c.c}"/><path d="M17-20H25V-14H32V-20H39V19H17z" fill="${c.d}"/>`, '<path d="M-8 17V8Q0-2 8 8V17z" fill="#1d1208"/>');
+  const line = (d, c) => `<path d="${d}" stroke="#fff" stroke-width="35"/><path d="${d}" stroke="#1d1208" stroke-width="28"/><path d="${d}" stroke="${c.c}" stroke-width="19"/>`;
   function road(e, col, cls = '') {
     const E = G.edges[e], a = G.verts[E.a], b = G.verts[E.b], c = COLS[col], t = 0.2, p = (k) => f1(a.x + (b.x - a.x) * k) + ' ' + f1(a.y + (b.y - a.y) * k), d = `M${p(t)}L${p(1 - t)}`;
+    if (BOLD) return `<g class="pc road ${cls}" data-id="e${e}">${line(d, c)}</g>`;
     return `<g class="pc road ${cls}" data-id="e${e}"><path d="${d}" stroke="#1d1208" stroke-opacity=".35" stroke-width="19" transform="translate(2 4)"/><path d="${d}" stroke="${INK}" stroke-width="18"/><path d="${d}" stroke="${c.d}" stroke-width="13.500"/><path d="${d}" stroke="${c.c}" stroke-width="10" transform="translate(0 -1.500)"/><path d="${d}" stroke="${c.l}" stroke-width="2.200" stroke-dasharray="6 7" transform="translate(-1 -3.500)"/></g>`;
   }
   const HULL = (c, sail) => `<ellipse cx="3" cy="17" rx="30" ry="7" fill="#123a5c" opacity=".4"/><g stroke="${INK}" stroke-width="2.600" stroke-linejoin="round"><path d="M-30 4H30L22 17Q0 22-22 17z" fill="${c.c}"/><path d="M2 4H30L22 17Q12 20 2 20z" fill="${c.d}"/><path d="M-1 4V-34" stroke-width="4"/><path d="M3-32Q25-20 23-2H3z" fill="${sail}"/><path d="M-5-27Q-20-14-19-2H-5z" fill="${sail}"/></g>`;
-  const ship = (e, col, cls = '') => `<g class="pc ${cls}" data-id="s${e}" transform="translate(${f1(G.edges[e].x)} ${f1(G.edges[e].y + 2)})"><g class="in"><g transform="scale(.9)">${HULL(COLS[col], '#fffaf0')}</g></g></g>`;
+  const SHIPB = c => block('M-32 2H-3V-34Q26-24 24 2H32L23 18H-23z', `<path d="M-1 2V-35Q27-24 24 2z" fill="${c.c}"/><path d="M-32 2H32L23 18H-23z" fill="${c.d}"/>`);
+  const boat = c => BOLD ? SHIPB(c) : HULL(c, '#fffaf0');
+  const ship = (e, col, cls = '') => `<g class="pc ${cls}" data-id="s${e}" transform="translate(${f1(G.edges[e].x)} ${f1(G.edges[e].y + 2)})"><g class="in"><g transform="scale(${BOLD ? 1.1 : 0.9})">${boat(COLS[col])}</g></g></g>`;
   const pirate = h => `<g class="ruff" style="transform:translate(${f1(G.hexes[h].x)}px,${f1(G.hexes[h].y)}px)"><g transform="scale(1.500)"><circle class="fl" cx="0" cy="-8" r="32" fill="none" stroke="none" opacity=".55"/>${HULL({ c: '#3b3b46', d: '#1c1c24' }, '#2b2434')}<circle cx="12" cy="-15" r="4" fill="#fff6e2"/><path d="M8-8 16-4M16-8 8-4" stroke="#fff6e2" stroke-width="2"/></g></g>`;
-  const bridge = (e, col, cls = '') => { const E = G.edges[e], a = G.verts[E.a], b = G.verts[E.b], an = f1(Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI); return `<g class="pc road ${cls}" data-id="e${e}"><g transform="translate(${f1(E.x)} ${f1(E.y)}) rotate(${an})"><path d="M-40 0H40" stroke="${INK}" stroke-width="27"/><path d="M-39 0H39" stroke="#b98a55" stroke-width="22" stroke-dasharray="7 2"/><path d="M-40 0H40" stroke="${COLS[col].d}" stroke-width="12"/><path d="M-40-1H40" stroke="${COLS[col].c}" stroke-width="8"/></g></g>`; };
+  const bridge = (e, col, cls = '') => { const E = G.edges[e], a = G.verts[E.a], b = G.verts[E.b], an = f1(Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI); return `<g class="pc road ${cls}" data-id="e${e}"><g transform="translate(${f1(E.x)} ${f1(E.y)}) rotate(${an})"><path d="M-40 0H40" stroke="${INK}" stroke-width="27"/><path d="M-39 0H39" stroke="#b98a55" stroke-width="22" stroke-dasharray="7 2"/>${BOLD ? `<path d="M-38 0H38" stroke="${INK}" stroke-width="22"/><path d="M-38 0H38" stroke="${COLS[col].c}" stroke-width="15"/>` : `<path d="M-40 0H40" stroke="${COLS[col].d}" stroke-width="12"/><path d="M-40-1H40" stroke="${COLS[col].c}" stroke-width="8"/>`}</g></g>`; };
   const VIL = c => `<ellipse cx="4" cy="13" rx="30" ry="9" fill="#1d1208" opacity=".35"/><g stroke="${INK}" stroke-width="2.600" stroke-linejoin="round"><path d="M-22-4V12L0 17 20 11V-5z" fill="#fff4d8"/><path d="M0-1V17L20 11V-5z" fill="#d9c08f"/><path d="M-26-2-12-27 1 1z" fill="#fff4d8"/><path d="M-12-27 11-32 27-5 1 1z" fill="${c.c}"/><path d="M-27-1-12-27-9.500-22-22 1z" fill="${c.d}"/></g><path d="M-9-24 9-28.500 13-22-6-17.500z" fill="${c.l}" opacity=".65"/><path d="M-16 14V3Q-12-2-8 3V15.500z" fill="#5b3a20"/><path d="M6 3 12 1.500V7.500L6 9z" fill="#5b3a20"/>`;
   const TOWN = c => `<ellipse cx="5" cy="17" rx="40" ry="11" fill="#1d1208" opacity=".35"/><g stroke="${INK}" stroke-width="2.600" stroke-linejoin="round"><path d="M-11-22H13V8H-11z" fill="#fff4d8"/><path d="M3-22H13V8H3z" fill="#d9c08f"/><path d="M-15-21 1-52 17-21Q1-15-15-21z" fill="${c.c}"/><path d="M1-52 17-21Q10-18 4-17.500z" fill="${c.d}"/><path d="M-32-4H34V17Q1 26-32 17z" fill="#efe0bb"/><path d="M6-4H34V17Q20 21 6 22z" fill="#cbb27f"/><path d="M-32-4V-11H-25V-7H-18V-11H-11V-7H-4V-11H4V-7H11V-11H18V-7H25V-11H34V-4z" fill="#efe0bb"/><path d="M-37-12H-20V18Q-29 21-37 17z" fill="#fff4d8"/><path d="M21-12H38V17Q29 21 21 18z" fill="#d9c08f"/><path d="M-40-11-28.500-32-17-11Q-28-6-40-11z" fill="${c.c}"/><path d="M18-11 29.500-32 41-11Q30-6 18-11z" fill="${c.c}"/><path d="M29.500-32 41-11Q36-9 31-8.500z" fill="${c.d}"/></g><path d="M-7 20V9Q0 1 7 9V20.500Q0 22-7 20z" fill="#4a2c14"/><path d="M1-52V-66" stroke="${INK}" stroke-width="2.600"/><path d="M1-66 18-61 1-55z" fill="${c.c}" stroke="${INK}" stroke-width="1.800"/>`;
   // a town with a great golden tower in its middle
-  const METRO = c => TOWN(c) + `<g stroke="${INK}" stroke-width="2.600" stroke-linejoin="round"><path d="M-12-20V-66H14V-20z" fill="#fff4d8"/><path d="M4-66H14V-20H4z" fill="#d9c08f"/><path d="M-17-65Q1-104 19-65z" fill="#f3c63a"/><path d="M1-96Q19-88 19-65H6Q9-84 1-96z" fill="#c98f1f"/><path d="M1-96V-114L18-108 1-102" fill="${c.c}"/></g><path d="M-6-52V-42M1-52V-42M8-52V-42M-6-34V-26M1-34V-26M8-34V-26" stroke="#5b3a20" stroke-width="3.400" stroke-linecap="round"/>`;
-  const piece = (l, col) => (l === 3 ? METRO : l === 2 ? TOWN : VIL)(COLS[col]);
-  const house = (v, l, col, cls = '') => `<g class="pc ${cls}" data-id="v${v}" transform="translate(${f1(G.verts[v].x)} ${f1(G.verts[v].y - 3)})"><g class="in" ><g transform="scale(${l === 3 ? 0.8 : l === 2 ? 0.84 : 0.86})">${piece(l, col)}</g></g></g>`;
-  const pieceIcon = (k, col, s = 34) => k === 'ship' ? `<svg viewBox="-36 -38 72 62" width="${s}" height="${f1(s * 62 / 72)}" aria-hidden="true">${HULL(COLS[col], '#fffaf0')}</svg>` : k === 'road' ? `<svg viewBox="-34 -20 68 40" width="${s}" height="${f1(s * 40 / 68)}" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M-22 9 22-9" stroke="${INK}" stroke-width="18"/><path d="M-22 9 22-9" stroke="${COLS[col].d}" stroke-width="13.500"/><path d="M-22 7.500 22-10.500" stroke="${COLS[col].c}" stroke-width="10"/><path d="M-20 4 22-13" stroke="${COLS[col].l}" stroke-width="2.200" stroke-dasharray="6 7"/></g></svg>`
-    : `<svg viewBox="${k === 'metro' ? '-50 -116 100 142' : k === 'town' ? '-44 -70 88 96' : '-34 -36 66 60'}" width="${s}" height="${s}" aria-hidden="true">${piece(k === 'metro' ? 3 : k === 'town' ? 2 : 1, col)}</svg>`;
+  const METRO = c => (BOLD ? TOWNB(c) : TOWN(c)) + `<g stroke="${INK}" stroke-width="2.600" stroke-linejoin="round"><path d="M-12-20V-66H14V-20z" fill="#fff4d8"/><path d="M4-66H14V-20H4z" fill="#d9c08f"/><path d="M-17-65Q1-104 19-65z" fill="#f3c63a"/><path d="M1-96Q19-88 19-65H6Q9-84 1-96z" fill="#c98f1f"/><path d="M1-96V-114L18-108 1-102" fill="${c.c}"/></g><path d="M-6-52V-42M1-52V-42M8-52V-42M-6-34V-26M1-34V-26M8-34V-26" stroke="#5b3a20" stroke-width="3.400" stroke-linecap="round"/>`;
+  const piece = (l, col) => (l === 3 ? METRO : l === 2 ? (BOLD ? TOWNB : TOWN) : BOLD ? VILB : VIL)(COLS[col]);
+  const house = (v, l, col, cls = '') => `<g class="pc ${cls}" data-id="v${v}" transform="translate(${f1(G.verts[v].x)} ${f1(G.verts[v].y - 3)})"><g class="in" ><g transform="scale(${BOLD ? (l === 3 ? 0.95 : l === 2 ? 1.12 : 1.15) : l === 3 ? 0.8 : l === 2 ? 0.84 : 0.86})">${piece(l, col)}</g></g></g>`;
+  const flat = h => BOLD ? h.replace(/^<ellipse[^>]*><path[^>]*>/, '') : h;                  // on a button: without shadow and rim
+  const pieceIcon = (k, col, s = 34) => k === 'ship' ? `<svg viewBox="-36 -38 72 62" width="${s}" height="${f1(s * 62 / 72)}" aria-hidden="true">${flat(boat(COLS[col]))}</svg>` : k === 'road' ? BOLD ? `<svg viewBox="-34 -20 68 40" width="${s}" height="${f1(s * 40 / 68)}" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M-20 8 20-8" stroke="#1d1208" stroke-width="22"/><path d="M-20 8 20-8" stroke="${COLS[col].c}" stroke-width="14"/></g></svg>` : `<svg viewBox="-34 -20 68 40" width="${s}" height="${f1(s * 40 / 68)}" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M-22 9 22-9" stroke="${INK}" stroke-width="18"/><path d="M-22 9 22-9" stroke="${COLS[col].d}" stroke-width="13.500"/><path d="M-22 7.500 22-10.500" stroke="${COLS[col].c}" stroke-width="10"/><path d="M-20 4 22-13" stroke="${COLS[col].l}" stroke-width="2.200" stroke-dasharray="6 7"/></g></svg>`
+    : `<svg viewBox="${k === 'metro' ? '-50 -116 100 142' : k === 'town' ? BOLD ? '-46 -56 92 88' : '-44 -70 88 96' : '-34 -36 66 60'}" width="${s}" height="${s}" aria-hidden="true">${flat(piece(k === 'metro' ? 3 : k === 'town' ? 2 : 1, col))}</svg>`;
 
   /* ---------- the sea and the island ---------- */
   function harbour(p, board) {
@@ -2132,12 +2145,13 @@ const Art = (() => {
     return `${sea ? `<g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3">${G.hexes.map(h => `<path d="${hexPath(100, h.x, h.y)}"/>`).join('')}</g>` : ''}
       <path d="${D}" fill="none" stroke="#6cc0e0" stroke-width="${sea ? 60 : 84}" stroke-linejoin="round" opacity=".55"/><path d="${D}" fill="#e3c88a" stroke="#efd9a0" stroke-width="${sea ? 22 : 34}" stroke-linejoin="round"/>
       <g>${board.ports.map(p => harbour(p, board)).join('')}</g><g fill="none">${(board.fish || []).map(fishery).join('')}</g>
-      <g class="tiles">${L.map(i => tile(board.hexes[i], i, seed)).join('')}</g>${(board.rivers || []).map(river).join('')}${Object.entries(board.gifts || {}).map(([e, k]) => gift(+e, k)).join('')}`;
+      <g class="tiles">${L.map(i => tile(board.hexes[i], i, seed)).join('')}</g>${(board.rivers || []).map(river).join('')}<g>${L.map(i => number(board.hexes[i], i)).join('')}</g>${Object.entries(board.gifts || {}).map(([e, k]) => gift(+e, k)).join('')}`;
   }
-  const ruffian = h => `<g class="ruff" style="transform:translate(${f1(G.hexes[h].x - 37)}px,${f1(G.hexes[h].y + 42)}px)"><use href="#ruff"/></g>`;
+  const ruffAt = () => BOLD ? [0, -20] : [-37, 42];                                     // beside the number; on phones above it, clear of the larger towns
+  const ruffian = h => `<g class="ruff" style="transform:translate(${f1(G.hexes[h].x + ruffAt()[0])}px,${f1(G.hexes[h].y + ruffAt()[1])}px)"><use href="#ruff"${BOLD ? ' transform="scale(.86)"' : ''}/></g>`;
   const die = (n, k) => { const P = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] }[n]; const [bg, dt, ed] = k ? ['#cf3527', '#fff6e2', '#8f1d16'] : ['#fff6e2', '#2b1d12', '#cdb48a']; return `<svg class="die" viewBox="0 0 60 60" aria-hidden="true"><rect x="3" y="5" width="54" height="53" rx="12" fill="${ed}" stroke="${INK}" stroke-width="2.500"/><rect x="3" y="2" width="54" height="51" rx="12" fill="${bg}" stroke="${INK}" stroke-width="2.500"/>${P.map(([x, y]) => `<circle cx="${30 + x * 14}" cy="${27.500 + y * 13.500}" r="5" fill="${dt}"/>`).join('')}</svg>`; };
 
-  return { COLS, defs, island, tile, token, road, bridge, ship, pirate, house, piece, pieceIcon, ruffian, icon, dev, shield, die, hexPath, RC, ICON, TOK, INK, f1 };
+  return { COLS, bold, defs, island, tile, token, road, bridge, ship, pirate, house, piece, pieceIcon, ruffian, ruffAt, icon, dev, shield, die, hexPath, RC, ICON, TOK, INK, f1 };
 })();
 
 /* Migranten von Hawaii – the rules in both languages, and every other text in German (keys are the English texts). */
@@ -3118,16 +3132,17 @@ function startScreen() {
   drawIsland(); render(); fit(); tick();
 }
 const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7) >>> 8;
-function drawIsland() { UI.maprev = S.maprev; $('#bs').innerHTML = Art.defs() + Art.island(S.board, hash(S.gid)); }
+function drawIsland() { UI.maprev = S.maprev; UI.isb = Art.bold(phone()); $('#ruf').innerHTML = ''; $('#bs').innerHTML = Art.defs() + Art.island(S.board, hash(S.gid)); }
 function fit() {
   if (UI.screen !== 'game') return drawHome();
   if (UI.screen !== 'game') return;
   const g = $('#game').getBoundingClientRect(), a = $('#area').getBoundingClientRect(), w = g.width, h = g.height, narrow = w < 760, top = narrow ? 26 : 0, sea = G.id === 'sea';
   const bw = G.w + (sea ? 60 : narrow ? 174 : 230), bh = G.h + (sea ? 130 : 200), s = Math.min(a.width / bw, (a.height - top) / bh), cx = a.left - g.left + a.width / 2, cy = a.top - g.top + top + (a.height - top) / 2 + 4 * s;
-  VB.s = s; VB.x = cx; VB.y = cy;
+  VB.s = s; VB.x = cx; VB.y = cy; if (S && Art.bold() !== phone()) { fitH = ''; render(); }
   const v = [-cx / s, -cy / s, w / s, h / s].map(n => n.toFixed(1)).join(' ');
   $('#bs').setAttribute('viewBox', v); $('#bd').setAttribute('viewBox', v);
 }
+const phone = () => matchMedia('(max-width:760px),(max-height:500px)').matches;   // the same limits as in the style sheet
 const px = (x, y) => [VB.x + x * VB.s, VB.y + y * VB.s];
 let fitH = '';
 const OWN_MODES = ['harvest', 'privilege'], MAIN_MODES = ['help', 'oil', 'sell', 'tok', 'tokswap', 'trade', 'fish', 'steal3', 'fish4', 'coin', 'boot', 'from', 'to'];
@@ -3136,7 +3151,7 @@ function render() {
   if (!S || UI.screen !== 'game') return;
   const ev = UI.seen === null ? [] : S.log.filter(e => e.id > UI.seen), mine = isLocal(S.cur);
   if (UI.seen === null || ev.length) { UI.sel = null; }
-  UI.seen = S.lid; $('#game').classList.toggle('wide', S.board.hexes.length > 30);
+  Art.bold(phone()); UI.seen = S.lid; $('#game').classList.toggle('wide', S.board.hexes.length > 30);
   if (S.sec && !(S.sec.id in UI.sto)) UI.sto[S.sec.id] = S.sec.r;
   if (PIECE[UI.mode] && (!['main', 'extra'].includes(S.ph) || !mine)) UI.mode = null;
   if (OWN_MODES.includes(UI.mode) && !(mine && Core.canPlay(S, S.cur, UI.mode))) UI.mode = null;
@@ -3151,7 +3166,7 @@ function render() {
   if (UI.mode === 'counter' && (!S.offer || S.offer.re[UI.cp])) UI.mode = null;
   if (UI.again && !S.offer && S.ph === 'main' && mine) { UI.again = false; UI.mode = 'trade'; UI.tr = Object.assign(UI.last.map((n, i) => Math.max(n, -S.players[S.cur].res[i])), { g: UI.last.g || 0 }); }
   if (!UI.mode && !pend()) UI.tr = Core.zero();
-  if (UI.maprev !== S.maprev) drawIsland();
+  if (UI.maprev !== S.maprev || UI.isb !== Art.bold()) drawIsland();
   const st = mu().status ? mu().status() : ''; $('#stat').innerHTML = st; strip(); drawPieces(ev); drawPlayers(ev); drawTick(); drawHand(ev); drawSpots(); drawDice(ev);
   const hh = $('#hand').offsetHeight + 'x' + $('#side').offsetHeight + 'x' + innerWidth; if (hh !== fitH) { fitH = hh; fit(); }
   if (ev.length) animate(ev);
@@ -3164,7 +3179,7 @@ function drawPieces(ev) {
   $('#mod').innerHTML = mu().draw ? mu().draw(ev) : ''; $('#mod2').innerHTML = mu().over ? mu().over(ev) : '';
   const r = $('#ruf'), put = (el, h, dx, dy) => { el.style.visibility = h >= 0 ? '' : 'hidden'; if (h >= 0) (el.classList.contains('ruff') ? el : el.firstChild).style.transform = `translate(${Art.f1(G.hexes[h].x + dx)}px,${Art.f1(G.hexes[h].y + dy)}px)`; };
   if (!r.firstChild) r.innerHTML = Art.ruffian(Math.max(0, S.rob)) + (G.id === 'sea' ? Art.pirate(Math.max(0, S.pir)) : '');
-  put(r.children[0], norob() ? -1 : S.rob, -37, 42); if (r.children[1]) { put(r.children[1], S.pir, 0, 0); const f = r.children[1].querySelector('.fl'); if (S.bt && S.pirO >= 0) f.setAttribute('fill', Art.COLS[S.players[S.pirO].col].c); }
+  put(r.children[0], norob() ? -1 : S.rob, ...Art.ruffAt()); if (r.children[1]) { put(r.children[1], S.pir, 0, 0); const f = r.children[1].querySelector('.fl'); if (S.bt && S.pirO >= 0) f.setAttribute('fill', Art.COLS[S.players[S.pirO].col].c); }
 }
 
 /* ---------- players, and what just happened ---------- */
@@ -3786,7 +3801,7 @@ const SAILUI = {
   draw() {
     let o = ''; const SW = { swift: '+1', pir5: '5', pir4: '4', gold: '1:1' };
     S.board.hexes.forEach((h, i) => { const X = G.hexes[i];
-      if (h.fn) o += `<g transform="translate(${Art.f1(X.x)} ${Art.f1(X.y)})"><ellipse rx="58" ry="40" fill="#4f9fc4" opacity=".6"/>${h.fi ? at_(0, -14, 1.15, SYM.fish()) : ''}${at_(0, 26, 1.5, chipN(0, 0, h.fn))}</g>`;
+      if (h.fn) o += `<g transform="translate(${Art.f1(X.x)} ${Art.f1(X.y)})"><ellipse rx="58" ry="40" fill="#4f9fc4" opacity=".6"/>${h.fi ? at_(0, -14, 1.15, SYM.fish()) : ''}${at_(0, 26, Art.bold() ? 2.2 : 1.5, chipN(0, 0, h.fn))}</g>`;
       if (h.by) h.by.forEach((p, j) => { o += at_(X.x - (h.by.length - 1) * 17 + j * 34, X.y + 64, 0.66, `<circle r="26" cy="4" fill="${C1(p).c}" stroke="${K}" stroke-width="3"/>` + SYM.crew()); });
       if (h.t === 'spice') o += at_(X.x + 60, X.y - 34, 1, `<rect x="-22" y="-15" width="44" height="30" rx="8" fill="#fffaf0" stroke="${K}" stroke-width="2.400"/><text y="6" text-anchor="middle" font-size="18" font-weight="900" fill="${K}">${SW[h.adv]}</text>`) + at_(X.x + 62, X.y + 8, 0.6, SYM.spice()) + `<text x="${Art.f1(X.x + 62)}" y="${Art.f1(X.y + 40)}" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" stroke="${K}" stroke-width="6" paint-order="stroke">${h.c}</text>`; });
     return o;
